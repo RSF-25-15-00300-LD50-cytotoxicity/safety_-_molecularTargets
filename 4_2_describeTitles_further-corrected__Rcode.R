@@ -182,15 +182,15 @@ titles_lou <- titles |> inner_join(titles_s_bin, by = "title") |>
 							mutate_at(vars(starts_with("d__")), as.integer)
 
 ## UMAP, using umap-learn from Python, since fast and main variant
-numpyr_titles_lou <- numpyr$asarray((data_2_umap) |> select(-title, -binkey, -category) |> as.matrix())
+numpyr_titles_lou <- numpyr$asarray((titles_lou) |> select(-title, -binkey, -category) |> as.matrix())
 lou_umap_xy   <- umap_reducer_xy$fit_transform(numpyr_titles_lou) |> as_tibble(name_repair = "minimal")
 lou_umap_n    <- umap_reducer_n$fit_transform(numpyr_titles_lou) |> as_tibble(name_repair = "minimal")
-title_lou_n   <- lou_umap_n |> bind_cols(data_2_umap |> select(title, category, d__safety)) |>
+title_lou_n   <- lou_umap_n |> bind_cols(titles_lou |> select(title, category, d__safety)) |>
 					rename(n = V1) |>
 					arrange(n) |>
  					separate_longer_delim(title, delim = " | ") |>
  					filter(category != "sample")
-title_lou_xy <- lou_umap_xy |> bind_cols(data_2_umap |> select(title, category, d__safety)) |>
+title_lou_xy <- lou_umap_xy |> bind_cols(titles_lou |> select(title, category, d__safety)) |>
 					rename(x = V1, y = V2) |>
  					separate_longer_delim(title, delim = " | ") |>
  					filter(category != "sample")
