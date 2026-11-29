@@ -49,7 +49,7 @@ titles    <- read_tsv(str_glue("{path}titles_described.tsv")) |> filter(!is.na(d
 
 ## Describe further
 #  Get descriptors
-titles_d_d__ <- titles |> select(title) |>
+titles_d_d__ <- titles |> select(title, d__safety) |>
 							   rowwise() |>
 						       mutate(l_tripple = describe_phrase__l(title),
 							         w_tripple = describe_phrase__w(title)) |>
@@ -70,7 +70,7 @@ titles_s  <- titles_d_d_ |> pivot_wider(names_from = d__lw, values_from = d__lw)
 								mutate_at(vars(starts_with("d__d__")), ~if_else(is.na(.), 0, 1)) |>
 								mutate_at(vars(starts_with("d__d__")), as.integer) |>
 								group_by(across(starts_with("d__d__"))) |>
-								mutate(title = str_c(title, collapse = " | ")) |>
+								mutate(title = str_c(title, collapse = " | "), d__safety = str_c(d__safety, collapse = " | ")) |>
 								slice_head(n = 1) |>
 								ungroup()
 
@@ -98,7 +98,7 @@ write_tsv(titles_s, str_glue("{path}titles_describedFurther.tsv"))
 # I have a titles_s, which is a tibble containing titles (character) and many columns of descriptors' values (integer)
 # Idea is to convert firtst column (character) to row names and convert the whole thing to matrix, which is 2D array in R
 # And should be parceable by Python's numpy just fine
-titles_s_m <- titles_s |> select(-title) |> as.matrix()
+titles_s_m <- titles_s |> select(-title, -d__safety) |> as.matrix()
 # How to use Python from R is well described in https://rstudio.github.io/reticulate/
 # And UMAP instructions are from https://umap-learn.readthedocs.io/en/latest/basic_usage.html
 # Best of two worlds, basically
@@ -119,12 +119,12 @@ s_umap_n    <- umap_reducer_n$fit_transform(numpyr_titles) |> as_tibble(name_rep
 end_t     <- Sys.time()
 umap_time_n <- end_t - start_t
 # Fast as expected
-titles_s_xyz <- titles_s |> select(title) |> bind_cols(s_umap_xyz)  |>
+titles_s_xyz <- titles_s |> select(title, d__safety) |> bind_cols(s_umap_xyz)  |>
 					rename(X = `V1`, Y = `V2`, Z = `V3`) |>
- 					separate_longer_delim(title, delim = " | ")
-titles_s_n   <- titles_s |> select(title) |> bind_cols(s_umap_n)  |>
+ 					separate_longer_delim(c(title, d__safety), delim = " | ")
+titles_s_n   <- titles_s |> select(title, d__safety) |> bind_cols(s_umap_n)  |>
 					rename(n = `V1`) |>
- 					separate_longer_delim(title, delim = " | ")
+ 					separate_longer_delim(c(title, d__safety), delim = " | ")
 # Export, just in case (computationally expensive)
 write_tsv(titles_s_xyz, str_glue("{path}title_s_xyz.tsv"))
 write_tsv(titles_s_n, str_glue("{path}title_s_n.tsv"))
@@ -139,47 +139,62 @@ titles_s_voxels <- voxelize( titles_s_xyz |> as.data.frame() |> select(-title),
 					as_tibble() |> 
 					# assign IDs to voxels
 					mutate(id = str_c("d__u__", row_number())) |>
-					mutate(xmin = X - .75, xmax = X + .75,
-						   ymin = Y - .75, ymax = Y + .75,
-						   zmin = Z - .75, zmax = Z + .75)
-# Assign actual points to voxels
+					mutate(xmin = (X - .75) |> round(2), xmax = (X + .75) |> round(2),
+						   ymin = (Y - .75) |> round(2), ymax = (Y + .75) |> round(2),
+						   zmin = (Z - .75) |> round(2), zmax = (Z + .75) |> round(2))
+# Assign actual points to voxels, not efficient
 titles_s_xyz$voxel   = rep(NA, nrow(titles_s_xyz))
 titles_s_xyz$voxel_n = rep(NA, nrow(titles_s_xyz))
 for (i in seq(1:nrow(titles_s_xyz))) {
 	for (k in seq(1:nrow(titles_s_voxels))) {
-		if( titles_s_voxels[k,6]  |> pull() < titles_s_xyz[i,2] |> pull() &
-		    titles_s_voxels[k,7]  |> pull() >= titles_s_xyz[i,2] |> pull() &
-		    titles_s_voxels[k,8]  |> pull() < titles_s_xyz[i,3] |> pull() &
-		    titles_s_voxels[k,9]  |> pull() >= titles_s_xyz[i,3] |> pull() &
-		    titles_s_voxels[k,10] |> pull() < titles_s_xyz[i,4] |> pull() &
-		    titles_s_voxels[k,11] |> pull() >= titles_s_xyz[i,4] |> pull()  ) {
-			titles_s_xyz[i,5] <- titles_s_voxels[k,5] |> pull()
-			titles_s_xyz[i,6] <- titles_s_voxels[k,4] |> pull()
-			break 
+		if( titles_s_voxels[k,6]  |> pull() < titles_s_xyz[i,3] |> pull() &
+		    titles_s_voxels[k,7]  |> pull() >= titles_s_xyz[i,3] |> pull() &
+		    titles_s_voxels[k,8]  |> pull() < titles_s_xyz[i,4] |> pull() &
+		    titles_s_voxels[k,9]  |> pull() >= titles_s_xyz[i,4] |> pull() &
+		    titles_s_voxels[k,10] |> pull() < titles_s_xyz[i,5] |> pull() &
+		    titles_s_voxels[k,11] |> pull() >= titles_s_xyz[i,5] |> pull()  ) {
+			titles_s_xyz[i,6] <- titles_s_voxels[k,5] |> pull()
+			titles_s_xyz[i,7] <- titles_s_voxels[k,4] |> pull()
+			break
 		}
 	}
+}
+# Check if a point not in any voxel exists
+titles_s_xyz_na <- titles_s_xyz |> filter(is.na(voxel))
+if (nrow(titles_s_xyz_na) > 0) {
+	for (i in seq(1:nrow(titles_s_xyz_na))) {
+		# Find the nearest voxel (using center) and assign it to NA record
+		distances_from_centers <- rep(NA, nrow(titles_s_voxels))
+		for (k in seq(1:nrow(titles_s_voxels))) {
+			distances_from_centers[k] <- sqrt( (pull(titles_s_voxels[k,1]) - pull(titles_s_xyz_na[i,3]))^2 + (pull(titles_s_voxels[k,2]) - pull(titles_s_xyz_na[i,4]))^2 + (pull(titles_s_voxels[k,3]) - pull(titles_s_xyz_na[i,5]))^2 )
+		}
+		titles_s_xyz_na[i,6] <- titles_s_voxels[which.min(distances_from_centers), 5] |> pull()
+		titles_s_xyz_na[i,7] <- titles_s_voxels[which.min(distances_from_centers), 4] |> pull()
+	}
+	titles_s_xyz    <- titles_s_xyz |> filter(!is.na(voxel))
+	titles_s_xyz    <- bind_rows(titles_s_xyz, titles_s_xyz_na)
 }
 # Binarize belonging to voxels
 titles_s_bin <- titles_s_xyz |> select(-voxel_n) |> pivot_wider(names_from = voxel, values_from = voxel) |>
 						mutate_at(vars(starts_with("d__u__")), ~if_else(is.na(.), 0, 1)) |>
-						mutate_at(vars(starts_with("d__u__")), as.integer) |>
-						select(-`NA`)
+						mutate_at(vars(starts_with("d__u__")), as.integer)
 
 ## Reduce again using manual labels, ontologies and binarized UMAP results
-# Prepare the data
+# Prepare the data, this piece is not reproducible and not intended at the moment
 titles_lou <- titles |> inner_join(titles_s_bin, by = "title") |>
 							select(-X, -Y, -Z) |>
-							unite("binkey", 2:95, remove = FALSE) |>
+							unite("binkey", 2:96, remove = FALSE) |>
 							bind_cols(titles |> select(title)) |>
 							rename(title = `title...1`) |>
-							select(-`title...97`) |>
+							select(-`title...98`) |>
 							group_by(binkey) |>
 							mutate(title = str_c(title, collapse = " | ")) |>
 							ungroup() |>
 							distinct() |>
 							mutate(category = "actual") |>
 							select(title, binkey, category, starts_with("d__")) |>
-							mutate_at(vars(starts_with("d__")), as.integer)
+							mutate_at(vars(starts_with("d__")), as.integer) |>
+							rename(d__safety = d__safety.x)
 
 ## UMAP, using umap-learn from Python, since fast and main variant
 numpyr_titles_lou <- numpyr$asarray((titles_lou) |> select(-title, -binkey, -category) |> as.matrix())
