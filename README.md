@@ -321,7 +321,7 @@ SELECT DISTINCT(pref_name), go_id FROM go_classification WHERE (path LIKE 'mol%'
 | vesicle-mediated transport                     | GO:0016192 |
 | xenobiotic metabolic process                   | GO:0006805 |
 
-Notably, such process as 'response to toxic substance' is abscent from the Table 5, which is based on TXPO. This process will be introduced manually, it seems to be reasonable.
+Notably, such process as **'response to toxic substance' (GO:0009636)** is abscent from the Table 5, which is based on TXPO. This process will be introduced manually, it seems to be reasonable.
 
 Next step is to get molecular targets themeselves from ChEMBL. Molecular targets consist out of components (one or many) and these components may be related related to GO-terms from Table 5. Thus, the idea is as follows:
 
