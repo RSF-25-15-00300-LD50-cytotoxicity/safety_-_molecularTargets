@@ -345,6 +345,8 @@ Using this list training sets were created (propensity and activity set), SEE: 1
 All the records from the resulting SDFs were gathered back to check how many records are available for targets from different classes, organisms and biological processes.
 Numbers of records for targets from different protein targets are given in **Figure 2**.
 
+**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously
+
 ![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously](targetClasses_sum.png)
 
 From **Figure 2** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
