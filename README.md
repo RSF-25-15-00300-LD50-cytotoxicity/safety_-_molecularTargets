@@ -341,7 +341,13 @@ SELECT t.chembl_id as chembl_id, t.pref_name as pref_name, t.target_type as type
 		ORDER BY pref_name, organism ASC INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/txpo_&_tox_targets.tsv';
 
 List of ~12k targets was extracted from ChEMBL v36, see: txpo_&_tox_targets.tsv.
-Using this list training sets were created, SEE: 1_trainSet.*.R - 6_trainSet.*.R.
+Using this list training sets were created (propensity and activity set), SEE: 1_trainSet.*.R - 6_trainSet.*.R.
+All the records from the resulting SDFs were gathered back to check how many records are available for targets from different classes, organisms and biological processes.
+Numbers of records for targets from different protein targets are given in **Figure 2**.
+
+![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously](targetClasses_sum.png)
+
+From **Figure 2** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
 
 ## Sorting and manual inspection of titles
 
