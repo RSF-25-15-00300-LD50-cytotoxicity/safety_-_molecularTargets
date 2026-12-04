@@ -120,42 +120,42 @@ Queried ontologies and corresponding numbers of matches are given in **Table 1**
 **Table 1.** Ontologies and corresponding numbers of matches
 
 | Ontology    	 | Number of mathces |
-| ------------- | ----------------- |
-| ncit          | 90025             |
-| mesh          | 19497             |
-| chebi         | 11213             |
-| bao           | 6977              |
-| efo           | 5288              |
-| ncbitaxon     | 2576              |
-| bto           | 1873              |
-| ms            | 1734              |
-| mi            | 1658              |
-| txpo          | 1532              |
-| obi           | 1498              |
-| mondo         | 1402              |
-| xco           | 1186              |
-| cdao          | 888               |
-| vo            | 810               |
-| cl            | 793               |
-| exo           | 772               |
-| chmo          | 752               |
-| xlmod         | 646               |
-| aio           | 501               |
-| oae           | 364               |
-| vario         | 191               |
+| -------------  | ----------------- |
+| ncit           | 90025             |
+| mesh           | 19497             |
+| chebi          | 11213             |
+| bao            | 6977              |
+| efo            | 5288              |
+| ncbitaxon      | 2576              |
+| bto            | 1873              |
+| ms             | 1734              |
+| mi             | 1658              |
+| txpo           | 1532              |
+| obi            | 1498              |
+| mondo          | 1402              |
+| xco            | 1186              |
+| cdao           | 888               |
+| vo             | 810               |
+| cl             | 793               |
+| exo            | 772               |
+| chmo           | 752               |
+| xlmod          | 646               |
+| aio            | 501               |
+| oae            | 364               |
+| vario          | 191               |
 | wikipathways	 | 184               |
-| dron          | 159               |
-| dideo         | 139               |
-| cmpo          | 121               |
-| aeo           | 100               |
-| symp          | 88                |
-| mod           | 62                |
-| mmo           | 54                |
-| bmont         | 42                |
-| ogms          | 20                |
-| clo           | 18                |
-| phipo         | 4                 |
-| upheno        | 4                 |
+| dron           | 159               |
+| dideo          | 139               |
+| cmpo           | 121               |
+| aeo            | 100               |
+| symp           | 88                |
+| mod            | 62                |
+| mmo            | 54                |
+| bmont          | 42                |
+| ogms           | 20                |
+| clo            | 18                |
+| phipo          | 4                 |
+| upheno         | 4                 |
 
 One major outcome of the labeling is that all the matches could be divided into exact and partial matches. Partial matches should and were evaluated manually for their eligibility (see partial_matches__categorized.tsv), exact matches were categorized further (see exact_matches__categorized.tsv).
 
@@ -187,62 +187,62 @@ The results are following: ~13k matched terms (1 term could be found in multiple
 Then, these matches were mapped back to the ontologies, some summarization is given in **Tables 3 and 4**.
 
 **Table 3.** Ontologies, which entities were found in the articles' titles
-| Ontology    	     | Number of entities found | Topic          | Link                                                |
-| ------------------| -------------------------|----------------|-----------------------------------------------------|
-| ncit	             | 58779                    | general        | https://obofoundry.org/ontology/ncit.html           |
-| mesh	             | 19497                    | general        | https://www.ncbi.nlm.nih.gov/mesh/                  |
-| chebi	            | 11154                    | chemistry      | https://www.ebi.ac.uk/ols4/ontologies/chebi         |
-| bao	              | 6977                     | assay          | https://bioassayontology.org/                       |
-| efo	              | 4970                     | experiments    | https://www.ebi.ac.uk/ols4/ontologies/efo           |
-| ncbitaxon	        | 2554                     | organisms      | https://www.ebi.ac.uk/ols4/ontologies/ncbitaxon     |
-| bto	              | 1873                     | tissues        | https://www.ebi.ac.uk/ols4/ontologies/bto           |
+| Ontology    	       | Number of entities found | Topic          | Link                                                |
+| ---------------------| -------------------------|----------------|-----------------------------------------------------|
+| ncit	               | 58779                    | general        | https://obofoundry.org/ontology/ncit.html           |
+| mesh	               | 19497                    | general        | https://www.ncbi.nlm.nih.gov/mesh/                  |
+| chebi	               | 11154                    | chemistry      | https://www.ebi.ac.uk/ols4/ontologies/chebi         |
+| bao	               | 6977                     | assay          | https://bioassayontology.org/                       |
+| efo	               | 4970                     | experiments    | https://www.ebi.ac.uk/ols4/ontologies/efo           |
+| ncbitaxon	           | 2554                     | organisms      | https://www.ebi.ac.uk/ols4/ontologies/ncbitaxon     |
+| bto	               | 1873                     | tissues        | https://www.ebi.ac.uk/ols4/ontologies/bto           |
 | ms	               | 1703                     | MS             | https://www.ebi.ac.uk/ols4/ontologies/ms            |
-| txpo	             | 1529                     | toxicity       | https://www.ebi.ac.uk/ols4/ontologies/txpo          |
-| obi	              | 1495                     | biomedicine    | https://obi-ontology.org/                           |
+| txpo	               | 1529                     | toxicity       | https://www.ebi.ac.uk/ols4/ontologies/txpo          |
+| obi	               | 1495                     | biomedicine    | https://obi-ontology.org/                           |
 | mi	               | 1350                     | interactions   | https://www.ebi.ac.uk/ols4/ontologies/mi            |
-| xco	              | 1164                     | experiments    | https://bioportal.bioontology.org/ontologies/XCO    |
-| mondo	            | 1125                     | diseases       | https://mondo.monarchinitiative.org/                |
-| cdao	             | 888                      | comparisons    | https://www.ebi.ac.uk/ols4/ontologies/cdao          |
+| xco	               | 1164                     | experiments    | https://bioportal.bioontology.org/ontologies/XCO    |
+| mondo	               | 1125                     | diseases       | https://mondo.monarchinitiative.org/                |
+| cdao	               | 888                      | comparisons    | https://www.ebi.ac.uk/ols4/ontologies/cdao          |
 | vo	               | 810                      | vaccinses      | https://www.ebi.ac.uk/ols4/ontologies/vo            |
-| exo	              | 772                      | exposure       | https://bioportal.bioontology.org/ontologies/EXO    |
-| chmo	             | 692                      | chemistry      | https://www.ebi.ac.uk/ols4/ontologies/chmo          |
+| exo	               | 772                      | exposure       | https://bioportal.bioontology.org/ontologies/EXO    |
+| chmo	               | 692                      | chemistry      | https://www.ebi.ac.uk/ols4/ontologies/chmo          |
 | cl	               | 691                      | cell           | https://obofoundry.org/ontology/cl.html             |
-| xlmod	            | 641                      | cross-linking  | https://www.ebi.ac.uk/ols4/ontologies/xlmod         | 
-| aio	              | 492                      | AI             | https://bioportal.bioontology.org/ontologies/AIO    |
-| oae	              | 364                      | adverse events | https://www.ebi.ac.uk/ols4/ontologies/oae           |
-| vario	            | 191                      | variation      | https://variationontology.org/                      |
-| wikipathways	     | 184                      | pathways       | https://vocabularies.wikipathways.org/wp            |
-| dron	             | 159                      | drugs          | https://bioportal.bioontology.org/ontologies/DRON   |
-| dideo	            | 139                      | drugs          | https://bioportal.bioontology.org/ontologies/DIDEO  |
-| aeo	              | 100                      | standards      | https://aeontology.sail-lab.org/                    | 
-| symp	             | 86                       | symptoms       | https://bioportal.bioontology.org/ontologies/SYMP   |
-| cmpo	             | 79                       | cells          | https://www.ebi.ac.uk/ols4/ontologies/cmpo          |
-| bmont	            | 41                       | biomarkers     | https://www.ebi.ac.uk/ols4/ontologies/bmont         |
-| mmo	              | 37                       | measurements   | https://bioportal.bioontology.org/ontologies/MMO    |
-| ogms	             | 20                       | general        | https://www.ebi.ac.uk/ols4/ontologies/ogms          |
-| mod	              | 19                       | meta           | https://www.ebi.ac.uk/ols4/ontologies/mod           |
-| clo	              | 18                       | cells          | http://obofoundry.org/ontology/clo.html             |
+| xlmod	               | 641                      | cross-linking  | https://www.ebi.ac.uk/ols4/ontologies/xlmod         | 
+| aio	               | 492                      | AI             | https://bioportal.bioontology.org/ontologies/AIO    |
+| oae	               | 364                      | adverse events | https://www.ebi.ac.uk/ols4/ontologies/oae           |
+| vario	               | 191                      | variation      | https://variationontology.org/                      |
+| wikipathways	       | 184                      | pathways       | https://vocabularies.wikipathways.org/wp            |
+| dron	               | 159                      | drugs          | https://bioportal.bioontology.org/ontologies/DRON   |
+| dideo	               | 139                      | drugs          | https://bioportal.bioontology.org/ontologies/DIDEO  |
+| aeo	               | 100                      | standards      | https://aeontology.sail-lab.org/                    | 
+| symp	               | 86                       | symptoms       | https://bioportal.bioontology.org/ontologies/SYMP   |
+| cmpo	               | 79                       | cells          | https://www.ebi.ac.uk/ols4/ontologies/cmpo          |
+| bmont	               | 41                       | biomarkers     | https://www.ebi.ac.uk/ols4/ontologies/bmont         |
+| mmo	               | 37                       | measurements   | https://bioportal.bioontology.org/ontologies/MMO    |
+| ogms	               | 20                       | general        | https://www.ebi.ac.uk/ols4/ontologies/ogms          |
+| mod	               | 19                       | meta           | https://www.ebi.ac.uk/ols4/ontologies/mod           |
+| clo	               | 18                       | cells          | http://obofoundry.org/ontology/clo.html             |
 | upheno	           | 3                        | phenotypes     | https://github.com/obophenotype/upheno              |                  
-| phipo	            | 1                        | pathogens      | https://bioportal.bioontology.org/ontologies/PHIPO  |
+| phipo	               | 1                        | pathogens      | https://bioportal.bioontology.org/ontologies/PHIPO  |
 
 
 **Table 4.** Top 15 of the most frequent entities from TXPO ontology (toxic processes) in the articles' titles.
 | Entity    	                | Number of entities found  |
-|----------------------------|---------------------------|
-| signaling	                 | 210                       |
-| signaling pathway	         | 174                       |
-| enhancing	                 | 138                       |
-| chronic	                   | 116                       |
-| improving	                 | 89                        |
+|-------------------------------|---------------------------|
+| signaling	                    | 210                       |
+| signaling pathway	            | 174                       |
+| enhancing	                    | 138                       |
+| chronic	                    | 116                       |
+| improving	                    | 89                        |
 | activating	                | 84                        |
-| combining	                 | 57                        |
-| receiving	                 | 42                        |
-| mitochondrial dysfunction	 | 36                        |   
+| combining	                    | 57                        |
+| receiving	                    | 42                        |
+| mitochondrial dysfunction	    | 36                        |   
 | preventing	                | 30                        |
-| histone deacetylase	       | 25                        |
-| state	                     | 24                        |
-| inflammatory response	     | 20                        |
-| tumor growth	              | 20                        |
+| histone deacetylase	        | 25                        |
+| state	                        | 24                        |
+| inflammatory response	        | 20                        |
+| tumor growth	                | 20                        |
 | G-Protein Coupled Receptor	| 19                        |
 
 From Tables 3 and 4 it could be seen that in the last 5 years of special interest for drug discovery and safety assessment are general and biomedicine, chemistry, different aspects of experiments and measurements and comparisons, cells, tissues, organisms, including pathogenic ones, standards, diseases and symptoms, vaccines and, of cause toxicity, and adverse events, mass-spectrometry and biomarkers and artificial intelligence. Quite often, among other targets, G-Protein Coupled Receptors and histone deacytylases are being studied probably towards their ability to affect some signaling pathways, which may or may not be associated with such events as mitochondrial dysfunction and / or tumor growth.
@@ -341,7 +341,7 @@ SELECT t.chembl_id as chembl_id, t.pref_name as pref_name, t.target_type as type
 		ORDER BY pref_name, organism ASC INTO OUTFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/txpo_&_tox_targets.tsv';
 
 List of ~12k targets was extracted from ChEMBL v36, see: txpo_&_tox_targets.tsv.
-These targets are from different organisms and belong to different types, thus additional filtering will be conducted. 
+Using this list training sets were created, SEE: 1_trainSet.*.R - 6_trainSet.*.R.
 
 ## Sorting and manual inspection of titles
 
