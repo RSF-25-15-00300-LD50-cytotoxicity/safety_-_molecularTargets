@@ -349,13 +349,23 @@ Numbers of records for targets from different protein classes are given in **Fig
 
 ![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have several classes assigned simultaneously](targetClasses_sum.png)
 
-From **Figure 3** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
+From **Figure 2** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
 
 Numbers of records for targets described by different GO-terms are given in **Figure 3**.
 
-![**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously](targetGOterms_sum.png)
+**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously.
+
+![**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously.](targetGOterms_sum.png)
 
 From **Figure 3** it could be seen that distributions of targets by GO-terms in propensity and activity sets are similar.
+
+Numbers of records for targets from different organisms are given in **Figure 4**.
+
+**Figure 4.** Number of records for targets from different organisms. Red corresponds to activity set and blue correspond to propensity set.
+
+![**Figure 4.** Number of records for targets from different organisms. Red corresponds to activity set and blue correspond to propensity set.](targetOrganisms_sum.png)
+
+From **Figure 4** perspectives for further comparative analysis could be seen.
 
 ## Sorting and manual inspection of titles
 
