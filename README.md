@@ -343,13 +343,19 @@ SELECT t.chembl_id as chembl_id, t.pref_name as pref_name, t.target_type as type
 List of ~12k targets was extracted from ChEMBL v36, see: txpo_&_tox_targets.tsv.
 Using this list training sets were created (propensity and activity set), SEE: 1_trainSet.*.R - 6_trainSet.*.R.
 All the records from the resulting SDFs were gathered back to check how many records are available for targets from different classes, organisms and biological processes.
-Numbers of records for targets from different protein targets are given in **Figure 2**.
+Numbers of records for targets from different protein classes are given in **Figure 2**.
 
 **Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously
 
-![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously](targetClasses_sum.png)
+![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have several classes assigned simultaneously](targetClasses_sum.png)
 
-From **Figure 2** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
+From **Figure 3** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
+
+Numbers of records for targets described by different GO-terms are given in **Figure 3**.
+
+![**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously](targetGOterms_sum.png)
+
+From **Figure 3** it could be seen that distributions of targets by GO-terms in propensity and activity sets are similar.
 
 ## Sorting and manual inspection of titles
 
