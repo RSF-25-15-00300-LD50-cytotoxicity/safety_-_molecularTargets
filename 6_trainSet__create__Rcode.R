@@ -61,6 +61,13 @@ actives <- activities_all |> filter(activity_n == 1) |> group_by(molregno) |>
 									slice_head(n=1) |>
 									ungroup() |>
 									select(molregno, activity, activity_val, cutoff)
+actives_inactives <- activities_all |> group_by(molregno) |>
+												mutate(activity 	= str_c(activity, collapse = "\r\n"),
+										   		activity_val = str_c(p_act, collapse = "\r\n"),
+										   		cutoff = str_c(cutoff, collapse = "\r\n")) |>
+												slice_head(n=1) |>
+												ungroup() |>
+												select(molregno, activity, activity_val, cutoff)
 
 ### Prepare the dataset
 sdf <- structs |> select(-mna) |> inner_join(actives, by = c("id" = "molregno")) |>
@@ -71,6 +78,15 @@ sdf <- structs |> select(-mna) |> inner_join(actives, by = c("id" = "molregno"))
                               select(molfile, id_fld, id, chembl_id_fld, all_chembl_ids,
                                       activity_fld, activity, activity_val_fld, activity_val, cutoff_fld, cutoff, end_rec) |>
                               unite("record", molfile:end_rec, sep = "")
+sdf_all <- structs |> select(-mna) |> inner_join(actives_inactives, by = c("id" = "molregno")) |>
+								  mutate(id_fld = "\r\n>  <compound_id>\r\n", chembl_id_fld = "\r\n\r\n>  <chembl_ids>\r\n",
+                   					  	 activity_fld = "\r\n\r\n>  <activity>\r\n", activity_fld = "\r\n\r\n>  <activity>\r\n",
+                   					  	 activity_val_fld = "\r\n\r\n>  <activity_value>\r\n", cutoff_fld = "\r\n\r\n>  <cutoffs>\r\n", end_rec = "\r\n\r\n$$$$",
+                                      molfile = str_trim(molfile, side = "right")) |>
+                              select(molfile, id_fld, id, chembl_id_fld, all_chembl_ids,
+                                      activity_fld, activity, activity_val_fld, activity_val, cutoff_fld, cutoff, end_rec) |>
+                              unite("record", molfile:end_rec, sep = "")
 
 ### Export the Direct dataset
 write_lines(sdf[[1]], str_glue("{path}molT_potentiallyTOX_interaction_set.SDF"), sep = "\r\n")
+write_lines(sdf_all[[1]], str_glue("{path}molT_potentiallyTOX_interaction_act&inact_set.SDF"), sep = "\r\n")

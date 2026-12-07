@@ -3,7 +3,7 @@ library(RMariaDB)
 library(DBI)
 
 # Connect
-mysql_password = 'mysqk_2024'
+mysql_password = '20_mysql_24'
 con <- dbConnect(
   drv = RMariaDB::MariaDB(),
   dbname = 'chembl_36',
@@ -40,22 +40,42 @@ act_act     <- read_file(str_glue("{path}molT_potentiallyTOX_interaction_set.SDF
 										select(-molfile) |>
 										mutate_all(str_trim) |>
 										separate_longer_delim(c(tid, activity_value, cutoff), delim = "\r\n") |>
-										mutate(activity_set = 1,
+										mutate(active_set = 1,
 											     tid = str_replace(tid, "target_", "")) |>
 										mutate(is_active = if_else(str_starts(tid, "!"), 0, 1)) |>
 										mutate(tid = str_replace(tid, "!", "")) |>
 										filter(!is.na(compound_id))
-										
+act_act_inact     <- read_file(str_glue("{path}molT_potentiallyTOX_interaction_act&inact_set.SDF")) |> as_tibble() |>
+										separate_longer_delim(value, delim = "\r\n\r\n$$$$") |>
+										separate_longer_delim(value, delim = "\r\n\r\n$$$$") |>
+										separate_wider_delim(value, delim = "\r\n>  <compound_id>\r\n", names = c("molfile", "compound_id"), too_many = "merge", too_few = "align_start") |>
+										separate_wider_delim(compound_id, delim = "\r\n>  <chembl_ids>\r\n", names = c("compound_id", "chembl_ids"), too_many = "merge", too_few = "align_start") |>
+										separate_wider_delim(chembl_ids,  delim = "\r\n>  <activity>\r\n", names = c("chembl_ids", "tid"), too_many = "merge", too_few = "align_start") |>
+										separate_wider_delim(tid,  delim = "\r\n>  <activity_value>\r\n", names = c("tid", "activity_value"), too_many = "merge", too_few = "align_start") |>
+										separate_wider_delim(activity_value,  delim = "\r\n>  <cutoffs>\r\n", names = c("activity_value", "cutoff"), too_many = "merge", too_few = "align_start") |>
+										select(-molfile) |>
+										mutate_all(str_trim) |>
+										separate_longer_delim(c(tid, activity_value, cutoff), delim = "\r\n") |>
+										mutate(inactive_set = 1,
+											     tid = str_replace(tid, "target_", "")) |>
+										mutate(is_active = if_else(str_starts(tid, "!"), 0, 1)) |>
+										mutate(tid = str_replace(tid, "!", "")) |>
+										filter(!is.na(compound_id) & is_active == 0)						
+
 ## Export activity and testing records
-write_tsv(act_prop, str_glue("{path}propensity_records.SDF"))
-write_tsv(act_act, str_glue("{path}activity_records.SDF"))
+write_tsv(act_prop, str_glue("{path}propensity_records.tsv"))
+write_tsv(act_act, str_glue("{path}active_records.tsv"))
+write_tsv(act_act_inact, str_glue("{path}inactive_records.tsv"))
 
 ## Prepare the information on targets
-prop_targets <- act_prop |> select(tid, propensity_set) |> distinct()
-act_targets  <- act_act  |> select(tid, activity_set) |> distinct()
+prop_targets   <- act_prop       |> select(tid, propensity_set) |> distinct()
+act_targets    <- act_act        |> select(tid, active_set) |> distinct()
+inact_targets  <- act_act_inact  |> select(tid, inactive_set) |> distinct()
 targets <- left_join(prop_targets, act_targets, by = "tid") |>
-				mutate(activity_set = if_else(is.na(activity_set), 0, 1),
-						tid = as.integer(tid))
+						left_join(inact_targets, by = "tid") |>
+						mutate(active_set = if_else(is.na(active_set), 0, 1),
+							 	inactive_set = if_else(is.na(inactive_set), 0, inactive_set),
+								tid = as.integer(tid))
 tids <- targets |> pull(tid) |> unique() |> str_c(collapse = ', ')
 target__query <- dbSendQuery(con, str_glue("SELECT td.tid, td.chembl_id, td.pref_name as target_name, td.target_type, td.organism,
 												tc.component_id, cg.go_id as go_ids,
@@ -85,4 +105,4 @@ target_info    <- target__result |> distinct() |>
 targets_described <- targets |> left_join(target_info, by = "tid")
 
 ## Export the results
-write_tsv(targets_described, str_glue("{path}targets_described.tsv"), quote = "all")
+write_tsv(targets_described, str_glue("{path}targets_described_upd.tsv"), quote = "all")
