@@ -367,6 +367,20 @@ Numbers of records for targets from different organisms are given in **Figure 4*
 
 From **Figure 4** perspectives for further comparative analysis could be seen.
 
+Molecular diversity of the samples from propensity and active sets (each samples is of 6k chemical structures) was assessed on the level of scaffolds [G.S. Malakhov, P.V. Pogodin, Tool for diversity visualization on the level of molecular scaffolds // XXXI Symposium Bioinformatics and Computer-Aided Drug Discovery; : Proceedings book, 2025. – P. 57.] using TDV [https://way2drug.com/tdv/]. The results are given in **Figures 5** and **6**.
+
+**Figure 5.** Molecular diversity of the propensity (left) and active (right) sets on the level of generic scaffolds assessed using random samples of 6k chemical structures. 
+
+![**Figure 5.** Molecular diversity of the propensity (left) and active (right) sets on the level of generic scaffolds assessed using random samples of 6k chemical structures.](propensity_active__generic.png)
+
+From **Figure 5** it follows that diversity is as expected for the random sample in propensity set and a little lower in the active set.  Also, it can be seen that the most frequently occuring scaffolds are not the same in the propensity and active sets. Whether it is due to pecularities of sampling procedure or has biological meaning - impossible to tell judjing by the diagram alone.
+
+**Figure 6.** Molecular diversity of the propensity (left) and active (right) sets on the level of non-generic scaffolds assessed using random samples of 6k chemical structures.
+
+![**Figure 6.** Molecular diversity of the propensity (left) and active (right) sets on the level of non-generic scaffolds assessed using random samples of 6k chemical structures.](propensity_active__non-generic.png)
+
+From **Figure 6** it could be seen that diversity of both sets is slightly lower than expected, but in case of active set this is more pronaunced. Nevertheless diversity is close to what is expected from random smple, thus, positive side of using data on multiple targets in one set exists.
+
 ## Sorting and manual inspection of titles
 
 Considering the obtained results, articles titles, described via manually assigned labels, list of ontologies, letters' triples and words' pairs; were sorted using UMAP procedure and inspected manually to deepen the results given in Tables 3 and 4 (code provided in 4_2_describeTitles_further__Rcode.R is somewhat problematic, thus, latter).
