@@ -323,7 +323,7 @@ SELECT DISTINCT(pref_name), go_id FROM go_classification WHERE (path LIKE 'mol%'
 
 Notably, such process as **'response to toxic substance' (GO:0009636)** is abscent from the Table 5, which is based on TXPO. This process will be introduced manually, it seems to be reasonable.
 
-Next step is to get molecular targets themeselves from ChEMBL. Molecular targets consist out of components (one or many) and these components may be related related to GO-terms from Table 5. Thus, the idea is as follows:
+Next step is to get molecular targets themeselves from ChEMBL. Molecular targets consist out of components (one or many) and these components may be related to GO-terms from Table 5. Thus, the idea is as follows:
 
 1. Get IDs of the components related to the terms from Table 5 using Table component_go
 2. Get IDs of the targets consisted of the selected components using Table target_components
@@ -345,23 +345,23 @@ Using this list training sets were created (propensity and activity set), SEE: 1
 All the records from the resulting SDFs were gathered back to check how many records are available for targets from different classes, organisms and biological processes.
 Numbers of records for targets from different protein classes are given in **Figure 2**.
 
-**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have seveal classes assigned simultaneously
+**Figure 2.** Number of records for targets from different protein classes. Red corresponds to active set (only records on compounds shown activity under given cut-off are included) and blue correspond to propensity set (records on tested compounds included). Some targets have seveal classes assigned simultaneously
 
 ![**Figure 2.** Number of records for targets from different protein classes. Red corresponds to activity set and blue correspond to propensity set. Some targets have several classes assigned simultaneously](targetClasses_sum.png)
 
-From **Figure 2** it could be seen that distributions of targets by classes in propensity and activity sets are similar.
+From **Figure 2** it could be seen that distributions of targets by classes in propensity and active sets are similar.
 
 Numbers of records for targets described by different GO-terms are given in **Figure 3**.
 
-**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously.
+**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to active set (only records on compounds shown activity under given cut-off are included) and blue correspond to propensity set (records on tested compounds included). Some targets have several GO-terms assigned simultaneously.
 
 ![**Figure 3.** Number of records for targets described by different GO-terms. Red corresponds to activity set and blue correspond to propensity set. Some targets have several GO-terms assigned simultaneously.](targetGOterms_sum.png)
 
-From **Figure 3** it could be seen that distributions of targets by GO-terms in propensity and activity sets are similar.
+From **Figure 3** it could be seen that distributions of targets by GO-terms in propensity and active sets are similar.
 
 Numbers of records for targets from different organisms are given in **Figure 4**.
 
-**Figure 4.** Number of records for targets from different organisms. Red corresponds to activity set and blue correspond to propensity set.
+**Figure 4.** Number of records for targets from different organisms. Red corresponds to active set (only records on compounds shown activity under given cut-off are included) and blue correspond to propensity set (records on tested compounds included).
 
 ![**Figure 4.** Number of records for targets from different organisms. Red corresponds to activity set and blue correspond to propensity set.](targetOrganisms_sum.png)
 
