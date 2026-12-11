@@ -53,6 +53,7 @@ cutoffs <- activities_a_m_c |> group_by(tid, activity) |> summarize(n = n()) |>
 activities_all <- activities_a_m_c |> select(tid, molregno, p_act) |>
 										distinct() |>
 										inner_join(cutoffs) |>
+										filter(!is.na(p_act)) |>
 										mutate(activity = if_else(p_act >= cutoff, str_glue('target_{tid}'), str_glue('!target_{tid}')), activity_n = if_else(p_act >= cutoff, 1, 0))
 actives <- activities_all |> filter(activity_n == 1) |> group_by(molregno) |>
 									mutate(activity 	= str_c(activity, collapse = "\r\n"),
