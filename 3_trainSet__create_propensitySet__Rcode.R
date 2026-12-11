@@ -12,7 +12,8 @@ structs 	<- read_tsv(str_glue("{path}structs.tsv"), guess_max = 900000) |> mutat
 				  															str_match(molfile, regex(".*V2000", dotall = TRUE)) |> str_count("\n") == 1 ~ str_c("\r\n\r\n", molfile, sep = ""),
 				  															str_match(molfile, regex(".*V2000", dotall = TRUE)) |> str_count("\n") == 0 ~ str_c("\r\n\r\n\r\n", molfile, sep = ""),
 				  															.default = molfile
-																	   	))
+																	   	)) |>
+																		filter(!is.na(mna))
 
 # Join the datasets
 data <- targets |> inner_join(assays) |> inner_join(activities) |> inner_join(structs, by = c("molregno" = "id"))
