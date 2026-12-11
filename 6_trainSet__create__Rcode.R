@@ -12,7 +12,8 @@ structs 	  <- read_tsv(str_glue("{path}structs.tsv")) |> mutate(molfile = str_tr
 				  															str_match(molfile, regex(".*V2000", dotall = TRUE)) |> str_count("\n") == 1 ~ str_c("\r\n\r\n", molfile, sep = ""),
 				  															str_match(molfile, regex(".*V2000", dotall = TRUE)) |> str_count("\n") == 0 ~ str_c("\r\n\r\n\r\n", molfile, sep = ""),
 				  															.default = molfile
-																	   	))
+																	   	)) |>
+																		filter(!is.na(mna))
 
 ### Process activities
 # Join assays and activities
